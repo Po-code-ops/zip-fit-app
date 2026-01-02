@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tréninkový Plán</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f2f2f2; }
+    header { background: #333; color: white; padding: 1em; text-align: center; }
+    nav { display: flex; justify-content: center; flex-wrap: wrap; margin: 1em 0; }
+    .nav-button { background-color: #eee; border: 2px solid #ccc; padding: 0.5em 1em; margin: 0.2em; cursor: pointer; border-radius: 10px; transition: background-color 0.3s, border 0.3s; }
+    .nav-button.active { background-color: #007BFF; color: white; border: 2px solid #0056b3; }
+    .content { max-width: 800px; margin: auto; background: white; padding: 1em; border-radius: 10px; margin-bottom: 2em; }
+    .exercise { border-bottom: 1px solid #ccc; padding: 0.5em 0; }
+    .exercise:last-child { border-bottom: none; }
+    textarea { width: 100%; min-height: 60px; margin-top: 0.5em; padding: 0.5em; border-radius: 5px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <header><h1>Tréninkový Plán</h1></header>
+  <nav>
+    <button class="nav-button" onclick="showCategory('muzi', this)">Vše o mužích</button>
+    <button class="nav-button" onclick="showCategory('zeny', this)">Vše o ženách</button>
+    <button class="nav-button" onclick="showCategory('dieta', this)">Dieta</button>
+    <button class="nav-button" onclick="showCategory('trening', this)">Tréninky</button>
+    <button class="nav-button" onclick="showCategory('cviky', this)">Cviky</button>
+  </nav>
+  <div class="content" id="content"></div>
+  <script>
+    const data = {
+      muzi: [
+        { name: "Testosteron", desc: "Hormon pro růst svalů a sílu. Podporuje regeneraci a energii." },
+        { name: "Silový trénink", desc: "Buduje svalovou hmotu a zvýší sílu. Zlepšuje tělesné proporce." },
+        { name: "Dřepy", desc: "Základní cvik na nohy, posiluje stehna a hýždě. Zlepšuje stabilitu." },
+        { name: "Bench press", desc: "Cílí na prsní svaly a tricepsy. Zvyšuje sílu horní části těla." },
+        { name: "Mrtvý tah", desc: "Komplexní cvik posilující záda i nohy. Aktivuje stabilizační svaly." },
+        { name: "Shyby", desc: "Zaměřuje se na záda a bicepsy. Zlepšuje držení těla." },
+        { name: "Tlaky nad hlavu", desc: "Posilují ramena a triceps. Podporuje stabilitu trupu." }
+      ],
+      zeny: [
+        { name: "Dřepy", desc: "Posilují stehna a hýždě. Tvarují spodní část těla." },
+        { name: "Výpady", desc: "Cílení na nohy a hýždě. Zlepšují rovnováhu." },
+        { name: "Glute bridge", desc: "Izoluje hýždě. Zlepšuje sílu pánve." },
+        { name: "Dřepy sumo", desc: "Širší postoj posiluje vnitřní stehna. Zlepšuje flexibilitu." },
+        { name: "Step-ups", desc: "Jednoduchý cvik na hýždě a stehna. Příznivý pro klouby." },
+        { name: "Hip thrust", desc: "Velký rozsah pro hýždě. Zvyšuje výbušnost." },
+        { name: "Dřepy s výskokem", desc: "Kombinuje sílu a kardio. Zvyšuje výbušnost." }
+      ],
+      dieta: [
+        { name: "Ovesné vločky", desc: "Pomalu uvolňují energii. Obsahují vlákninu pro trávení." },
+        { name: "Proteinový shake", desc: "Rychlý zdroj bílkovin. Podporuje regeneraci." },
+        { name: "Kuřecí prsa", desc: "Nízkotučné bílkoviny. Pomáhají růstu svalové hmoty." },
+        { name: "Quinoa", desc: "Obsahuje kompletní bílkoviny. Podporuje výdrž." },
+        { name: "Avokádo", desc: "Zdravé tuky. Podporuje vstřebávání vitamínů." },
+        { name: "Losos", desc: "Omega-3 mastné kyseliny. Zlepšují kardiovaskulární zdraví." },
+        { name: "Zelenina mix", desc: "Bohatá na vitamíny a minerály. Nízkoenergetická a sytící." }
+      ],
+      trening: [
+        { name: "Fullbody trénink", desc: "Procvičí všechny svalové partie. Efektivní časově." },
+        { name: "Split trénink", desc: "Rozdělení na partie. Vhodné pro pokročilé." },
+        { name: "HIIT", desc: "Vysoká intenzita. Spaluje tuky a zlepšuje vytrvalost." },
+        { name: "Circuit training", desc: "Kombinace cviků po sobě. Zvyšuje tepovou frekvenci." },
+        { name: "Plyometrie", desc: "Explozivní cviky. Zlepšuje sílu a rychlost." },
+        { name: "Mobilita", desc: "Protahování a pohybové vzorce. Zvyšuje kloubní rozsahy." },
+        { name: "Jóga", desc: "Zlepšuje flexibilitu a regeneraci. Snižuje stres." }
+      ],
+      cviky: [
+        { name: "Plank", desc: "Posiluje střed těla. Zlepšuje stabilitu pozice." },
+        { name: "Angličáky", desc: "Celotělové kardio. Rozvíjí výdrž a sílu." },
+        { name: "Horolezec", desc: "Dynamické posilování břicha. Kardio efekt." },
+        { name: "Skákací dřepy", desc: "Explozivní posilování nohou. Kardio přínos." },
+        { name: "Zvedání nohou", desc: "Cílení na dolní břicho. Zlepšuje pevnost středu." },
+        { name: "Kliky na bradlech", desc: "Silový cvik pro tricepsy. Podporuje objem horní části těla." },
+        { name: "Prkno na boku", desc: "Posiluje šikmé břišní svaly. Zlepšuje stabilitu trupu." }
+      ]
+    };
+    let saved = JSON.parse(localStorage.getItem('notes') || '{}');
+    function showCategory(cat, btn) {
+      document.querySelectorAll('.nav-button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const c = document.getElementById('content');
+      c.innerHTML = '';
+      data[cat].forEach((e,i)=>{
+        const key=`${cat}-${i}`; const val=saved[key]||'';
+        c.innerHTML+=`<div class="exercise"><h3>${e.name}</h3><p>${e.desc}</p><textarea oninput="save('${key}',this.value)">${val}</textarea></div>`;
+      });
+    }
+    function save(k,v){saved[k]=v;localStorage.setItem('notes',JSON.stringify(saved));}
+  </script>
+</body>
+</html>
